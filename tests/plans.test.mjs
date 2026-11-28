@@ -1,13 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { plans, planIncludes } from "../packages/shared/src/plans.ts";
+import { entitlementVersion, plans, planIncludes } from "../packages/shared/src/plans.ts";
 
-test("version-one quotas match the authoritative monthly matrix", () => {
+test("version-two quotas match the authoritative monthly matrix", () => {
+  assert.equal(entitlementVersion, 2);
   assert.deepEqual(Object.values(plans).map(Object.values), [
     [0, 1, 3, 0, 1, 0, 0],
-    [19, 3, 300, 30, 2, 0, 0],
-    [49, 10, 1500, 150, 5, 30, 5],
-    [99, 30, 5000, 400, 10, 100, 20],
+    [19, 3, 300, 20, 2, 0, 0],
+    [49, 10, 1500, 75, 5, 30, 5],
+    [99, 30, 5000, 200, 10, 100, 20],
   ]);
 });
 

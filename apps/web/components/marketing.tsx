@@ -118,7 +118,7 @@ export function Prices() {
               <li>
                 {plan.seats} {plan.seats === 1 ? "seat" : "seats"}
               </li>
-              <li>{plan.fixes} AI fix requests</li>
+              <li>{plan.aiCredits} monthly AI credits</li>
             </ul>
           </article>
         ))}
