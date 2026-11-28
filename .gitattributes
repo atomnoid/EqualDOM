@@ -1,0 +1,2 @@
+docs/MASTER-SPEC.md -text
+*.sh text eol=lf
