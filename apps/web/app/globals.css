@@ -148,7 +148,7 @@ nav a:hover,
 }
 button,
 .button {
-  background: var(--accent);
+  background: #3f3f46;
   border: 1px solid transparent;
   color: white;
   border-radius: 8px;
@@ -163,7 +163,7 @@ button,
 }
 button:hover,
 .button:hover {
-  background: #193fa6;
+  background: #27272a;
 }
 button:disabled {
   background: #e4e4e7;
