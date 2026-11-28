@@ -1,0 +1,8 @@
+.git
+**/node_modules
+**/.next
+**/dist
+**/.cache
+**/.env*
+test-results
+supabase/.temp

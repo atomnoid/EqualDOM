@@ -8,12 +8,15 @@
   "scripts": {
     "lint": "eslint . && node scripts/check-docs.mjs",
     "typecheck": "tsc -p packages/shared --noEmit && corepack pnpm -r --if-present typecheck",
-    "test": "node --test tests/*.test.mjs",
-    "build": "tsc -p packages/shared && corepack pnpm -r --if-present build"
+    "test": "node --test tests/*.test.mjs && node tests/generate-db.mjs --check",
+    "build": "tsc -p packages/shared && corepack pnpm -r --if-present build",
+    "test:browser": "node tests/browser.mjs",
+    "dev": "corepack pnpm --filter @equaldom/web dev",
+    "db:types": "node tests/generate-db.mjs"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.0",
-    "eslint": "^9.39.0",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0"
   }

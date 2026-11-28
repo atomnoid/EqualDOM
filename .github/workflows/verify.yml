@@ -1,0 +1,42 @@
+name: Foundation verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_URL: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: corepack pnpm install --frozen-lockfile
+      - run: corepack pnpm lint
+      - run: corepack pnpm typecheck
+      - run: corepack pnpm test
+      - run: corepack pnpm build
+      - run: corepack pnpm --filter @equaldom/verification exec playwright install --with-deps chromium
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start disposable local services
+        shell: bash
+        run: |
+          supabase start > /dev/null
+          eval "$(supabase status -o env)"
+          export NEXT_PUBLIC_SUPABASE_URL="$API_URL"
+          export NEXT_PUBLIC_SUPABASE_ANON_KEY="$ANON_KEY"
+          export DATABASE_URL="$DB_URL"
+          node apps/web/node_modules/next/dist/bin/next start apps/web -H 127.0.0.1 -p 3000 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..60}; do
+            if curl -fsS -o /dev/null http://localhost:3000/api/health; then break; fi
+            sleep 1
+          done
+          TEST_BASE_URL=http://localhost:3000 node tests/browser.mjs
+          EQUALDOM_DISPOSABLE=yes node tests/auth-browser.mjs

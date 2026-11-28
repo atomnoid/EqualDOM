@@ -14,3 +14,9 @@
 | GTM-01 | Founder | Interview ten buyers, recruit three paid pilots and track conversion after release | Consent-based evidence and actual unit economics |
 
 See [PLAN.md](PLAN.md) for order. No credentials are needed to review the plan. Owner supplies provider accounts through a secret manager when the applicable integration is ready.
+
+## Phase 1 evidence and remaining gates
+
+Database authorization, public pages and signed-out behavior have local test coverage. FND-01 still requires real Supabase email and Google callbacks, session refresh, TOTP challenge, audited bootstrap and concurrent reservations against independent database sessions. A disposable local-stack test harness covers the email, TOTP, bootstrap, tenant and website-capacity flows when Docker is available. Google requires separate development OAuth credentials. The owner selected local checks for this checkout.
+
+UX-01 still requires human screen-reader, keyboard-only signed-in onboarding, zoom and privileged-page review. OPS-01 includes the unexecuted container and CI workflow, deployment trust configuration, gateway rate limits, secret rotation and restore rehearsal. Phase 2 worker implementation starts after review of the Phase 1 gate. The full billing, privileged operations, customer team and content workflows retain their planned phase assignments.
